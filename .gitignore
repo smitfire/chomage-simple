@@ -2,7 +2,7 @@
 /node_modules/
 .vscode
 yarn.lock
-/src/node_modules/@sapper/
 yarn-error.log
-/__sapper__/
-package-lock.json
+/.svelte-kit/
+/build/
+/dist/

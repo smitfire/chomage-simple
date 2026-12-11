@@ -1,8 +1,7 @@
 <script>
-	export let status;
-	export let error;
+	import { page } from "$app/state";
 
-	const dev = process.env.NODE_ENV === "development";
+	const dev = import.meta.env.DEV;
 </script>
 
 <style>
@@ -29,13 +28,13 @@
 </style>
 
 <svelte:head>
-	<title>{status}</title>
+	<title>{page.status}</title>
 </svelte:head>
 
-<h1>{status}</h1>
+<h1>{page.status}</h1>
 
-<p>{error.message}</p>
+<p>{page.error?.message}</p>
 
-{#if dev && error.stack}
-	<pre>{error.stack}</pre>
+{#if dev && page.error?.message}
+	<pre>{page.error.message}</pre>
 {/if}

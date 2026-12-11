@@ -1,8 +1,10 @@
 <script>
+	import "../assets/global.css";
+	import { page } from "$app/state";
 	import Nav from "../components/Nav.svelte";
-	import Stylesheet from "../components/Stylesheet.svelte";
 
-	export let segment;
+	let { children } = $props();
+	let segment = $derived(page.url.pathname.split("/")[1] || undefined);
 </script>
 
 <style>
@@ -16,10 +18,8 @@
 	}
 </style>
 
-<Stylesheet />
-
-<Nav segment="{segment}" />
+<Nav {segment} />
 
 <main>
-	<slot />
+	{@render children()}
 </main>

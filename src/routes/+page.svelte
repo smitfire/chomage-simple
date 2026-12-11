@@ -1,5 +1,5 @@
 <script>
-	import successkid from "images/successkid.jpg";
+	import successkid from "../lib/images/successkid.jpg";
 </script>
 
 <style>
@@ -45,11 +45,10 @@
 <h1>Great success!</h1>
 
 <figure>
-	<img alt="Success Kid" src="{successkid}" />
-	<figcaption>Have fun with Sapper!</figcaption>
+	<img alt="Success Kid" src={successkid} />
+	<figcaption>Have fun with SvelteKit!</figcaption>
 </figure>
 
 <p>
-	<strong>Try editing this file (src/routes/index.svelte) to test live
-		reloading.</strong>
+	<strong>Try editing this file (src/routes/+page.svelte) to test live reloading.</strong>
 </p>

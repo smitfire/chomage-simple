@@ -1,7 +1,6 @@
 require('dotenv').config()
 const { Client, query: q } = require('faunadb')
 const chalk = require('chalk')
-const request = require('request')
 const fs = require('fs')
 const path = require('path')
 
@@ -119,23 +118,17 @@ async function createFaunaDB(secret) {
 
     console.log(chalk.cyan('\n3) Uploading Graphql Schema..."'))
 
-    await new Promise((resolve, reject) => {
-      fs.createReadStream(path.join(__dirname, 'faunaSchema.graphql')).pipe(
-        request.post(
-          {
-            type: 'application/octet-stream',
-            headers: {
-              Authorization: `Bearer ${appAdminKey}`
-            },
-            url: 'https://graphql.fauna.com/import'
-          },
-          (err, res, body) => {
-            if (err) reject(err)
-            resolve(body)
-          }
-        )
-      )
-    }).then(() => console.log(chalk.blue('o') + ` GraphQL schema imported`))
+    const schemaBody = fs.readFileSync(path.join(__dirname, 'faunaSchema.graphql'))
+    const importResponse = await fetch('https://graphql.fauna.com/import', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        Authorization: `Bearer ${appAdminKey}`
+      },
+      body: schemaBody
+    })
+    await importResponse.text()
+    console.log(chalk.blue('o') + ` GraphQL schema imported`)
 
     console.log(chalk.cyan('\n4) Update generated User Defined Functions..."'))
 
